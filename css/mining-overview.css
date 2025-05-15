@@ -1,0 +1,484 @@
+/* Mining Overview specific styles */
+.mining-stats-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mining-stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Sidebar animations */
+.sidebar-link {
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background-color: currentColor;
+    transition: width 0.2s ease;
+}
+
+.sidebar-link:hover::after {
+    width: 100%;
+}
+
+.sidebar-nav {
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+#btcPriceBanner {
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transform: translateY(-100%);
+    animation: slideDown 0.4s ease forwards;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+#btcPrice, #btcPriceChange, #btcVolume, #btcMarketCap {
+    transition: all 0.2s ease;
+}
+
+#btcPrice.flash, #btcPriceChange.flash {
+    animation: flashPrice 0.4s ease;
+}
+
+@keyframes flashPrice {
+    0% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#btcPriceBanner img {
+    transition: transform 0.2s ease;
+}
+
+#btcPriceBanner img:hover {
+    transform: rotate(10deg);
+}
+
+.price-up {
+    color: #34D399;
+}
+
+.price-down {
+    color: #F87171;
+}
+
+/* Miner card animations */
+.miner-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.miner-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Status indicator pulse animation */
+@keyframes statusPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+    }
+    
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+    }
+    
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    }
+}
+
+.status-indicator {
+    animation: statusPulse 2s infinite;
+}
+
+/* Timer and Rewards Styling */
+#rewards-amount {
+    transition: all 0.3s ease;
+}
+
+#rewards-amount.updating {
+    color: #10B981;
+    transform: scale(1.02);
+}
+
+.rewards-container {
+    position: relative;
+}
+
+#timer-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #3B82F6 0%, #60A5FA 100%);
+    transition: width 1s linear;
+}
+
+#timer-progress.ending {
+    background: linear-gradient(90deg, #EF4444 0%, #F87171 100%);
+    animation: pulseWidth 2s infinite;
+}
+
+@keyframes pulseWidth {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Timer text animation */
+#rewards-timer {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#rewards-timer.ending {
+    color: #EF4444;
+    animation: timerPulse 1s infinite;
+    font-weight: 700;
+    transform: scale(1.05);
+}
+
+@keyframes timerPulse {
+    0% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* BTC amount increment animation */
+@keyframes numberIncrement {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-2px);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.number-increment {
+    animation: numberIncrement 0.3s ease;
+}
+
+/* Progress Bar Energy Style */
+.progress-bar {
+    background: rgba(255, 140, 0, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #FF8C00, #FFA500);
+    position: relative;
+    transition: width 0.3s ease;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+}
+
+.progress-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    animation: energyPulse 1.5s infinite;
+}
+
+@keyframes energyPulse {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Chart animations */
+.chart-container {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#hashRateChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.miners-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 768px) {
+    .miners-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1280px) {
+    .miners-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Custom scrollbar for the table */
+.overflow-x-auto::-webkit-scrollbar {
+    height: 8px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.dark .overflow-x-auto::-webkit-scrollbar-track {
+    background: #1f2937;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Loading shimmer effect */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.loading {
+    animation: shimmer 2s infinite linear;
+    background: linear-gradient(to right, #f6f7f8 8%, #edeef1 18%, #f6f7f8 33%);
+    background-size: 1000px 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .mining-stats-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    
+    .chart-container {
+        height: 300px;
+    }
+}
+
+/* Hashrate animations */
+#currentHashrate, #mainHashrate {
+    transition: color 0.3s ease;
+}
+
+.flash {
+    animation: flashValue 0.4s ease;
+}
+
+@keyframes flashValue {
+    0% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Value change colors */
+.text-green-500 {
+    transition: color 0.3s ease;
+}
+
+.text-red-500 {
+    transition: color 0.3s ease;
+}
+
+/* Base styles */
+.dark {
+    color-scheme: dark;
+}
+
+/* Card styles */
+.rounded-xl {
+    border-radius: 1rem;
+}
+
+/* Stats cards */
+.stats-card {
+    transition: all 0.2s ease-in-out;
+}
+
+.stats-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Chart styles */
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Table styles */
+.table-container {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+td, th {
+    padding: 1rem;
+    white-space: nowrap;
+}
+
+tr:not(:last-child) td {
+    border-bottom: 1px solid rgba(229, 231, 235, 0.1);
+}
+
+/* Button styles */
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Icon styles */
+.icon-container {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dark mode adjustments */
+.dark .table-row:hover {
+    background-color: rgba(55, 65, 81, 0.5);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+}

@@ -1,0 +1,456 @@
+/* Switch styles */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #3B82F6;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Range input styles */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 5px;
+    background: #e2e8f0;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #3B82F6;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+/* Number input styles */
+input[type="number"] {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease-in-out;
+}
+
+input[type="number"]:focus {
+    border-color: #3B82F6;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+/* Dark mode styles */
+.dark input[type="number"] {
+    background: #1f2937;
+    border-color: #374151;
+    color: white;
+}
+
+.dark input[type="range"] {
+    background: #374151;
+}
+
+/* Animation for status changes */
+.status-badge {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Table hover effects */
+tr:hover {
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+.dark tr:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+/* Modal animation */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#addHashrateModal > div {
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+/* Toggle Switch Styles */
+input[type="checkbox"]:checked ~ div {
+    background-color: #3B82F6;
+}
+
+input[type="checkbox"]:checked ~ div .dot {
+    transform: translateX(100%);
+    background-color: white;
+}
+
+/* Modal Animations */
+.modal-content {
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+/* Button Styles */
+.group {
+    position: relative;
+}
+
+.group:hover {
+    transform: translateY(-1px);
+}
+
+/* Modal Animations */
+.scale-95 {
+    transform: scale(0.95) translateY(10px);
+}
+
+.scale-100 {
+    transform: scale(1) translateY(0);
+}
+
+.opacity-0 {
+    opacity: 0;
+}
+
+.opacity-100 {
+    opacity: 1;
+}
+
+/* Toggle Switch Styles */
+.peer:checked ~ div {
+    background: #3B82F6;
+}
+
+.peer:checked ~ div::after {
+    transform: translateX(100%);
+}
+
+.peer:focus ~ div {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Range Input Styles */
+input[type="range"] {
+    @apply appearance-none bg-gray-200 dark:bg-gray-600 h-1.5 rounded-full;
+    background: #3B82F6;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    @apply appearance-none w-3 h-3 bg-white rounded-full shadow-sm;
+    border: 1px solid #3B82F6;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+input[type="range"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+input[type="range"]:disabled::-webkit-slider-thumb {
+    transform: none;
+    cursor: not-allowed;
+}
+
+/* Card Hover Effects */
+.bg-gradient-to-br {
+    transition: all 0.2s ease-in-out;
+}
+
+.bg-gradient-to-br:hover {
+    transform: translateY(-1px);
+}
+
+/* Modal Backdrop */
+.backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+}
+
+/* Focus Styles */
+button:focus-visible,
+input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+/* Dark Mode */
+.dark .bg-gradient-to-br {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.dark input[type="range"] {
+    background: #3B82F6;
+}
+
+/* Success Notification Animation */
+@keyframes slideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+}
+
+.notification-enter {
+    animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.notification-leave {
+    animation: slideOut 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Modal Backdrop Animation */
+.backdrop-blur-sm {
+    backdrop-filter: blur(8px);
+    transition: backdrop-filter 0.3s ease-out;
+}
+
+/* Gradient Button Animation */
+.bg-gradient-to-br {
+    background-size: 200% auto;
+    transition: all 0.3s ease-out;
+}
+
+.bg-gradient-to-br:hover {
+    background-position: right center;
+}
+
+/* Custom Scrollbar */
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.2);
+    border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.4);
+}
+
+/* Button Hover Effects */
+button:not(:disabled) {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Bitcoin Price Banner */
+#btcPriceBanner {
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transform: translateY(-100%);
+    animation: slideDown 0.4s ease forwards;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+#btcPrice, #btcPriceChange, #btcVolume, #btcMarketCap {
+    transition: all 0.2s ease;
+}
+
+#btcPrice.flash, #btcPriceChange.flash {
+    animation: flashPrice 0.4s ease;
+}
+
+@keyframes flashPrice {
+    0% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#btcPriceBanner img {
+    transition: transform 0.2s ease;
+}
+
+#btcPriceBanner img:hover {
+    transform: rotate(10deg);
+}
+
+.price-up {
+    color: #34D399;
+}
+
+.price-down {
+    color: #F87171;
+}
+
+/* Toggle Switch Animation */
+.peer:checked ~ div {
+    background-color: #3B82F6;
+}
+
+.peer:checked ~ div::after {
+    transform: translateX(100%);
+}
+
+.peer:checked:hover ~ div {
+    background-color: #2563EB;
+}
+
+/* Card Hover Effects */
+.bg-gray-50.dark\:bg-gray-700\/50 {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.bg-gray-50.dark\:bg-gray-700\/50:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Success Notification Animation */
+@keyframes slideIn {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.notification-enter {
+    animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Modal Backdrop Animation */
+.backdrop-blur-sm {
+    backdrop-filter: blur(8px);
+    transition: backdrop-filter 0.3s ease-out;
+}
+
+/* Gradient Button Animation */
+.bg-gradient-to-r {
+    background-size: 200% auto;
+    transition: background-position 0.3s ease-out, transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.bg-gradient-to-r:hover {
+    background-position: right center;
+}
+
+/* Modal Content Scale Animation */
+.scale-95 {
+    transform: scale(0.95);
+}
+
+.scale-100 {
+    transform: scale(1);
+}
+
+.opacity-0 {
+    opacity: 0;
+}
+
+.opacity-100 {
+    opacity: 1;
+}
+
+/* Transition Durations */
+.duration-300 {
+    transition-duration: 300ms;
+}
+
+.duration-200 {
+    transition-duration: 200ms;
+}

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mining Overview - HashShare</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/mining-overview.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+    <!-- Bitcoin Price Banner -->
+    <div id="btcPriceBanner" class="fixed top-0 left-0 right-0 py-1.5 px-4 flex items-center justify-between z-50 backdrop-blur-md bg-gray-900/50 dark:bg-gray-800/50">
+        <div class="flex items-center space-x-3">
+            <div class="flex items-center bg-white/10 rounded-full p-1.5">
+                <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png" alt="BTC" class="w-4 h-4">
+            </div>
+            <div class="flex items-center space-x-2">
+                <span id="btcPrice" class="text-sm font-semibold text-white tracking-tight">$48,532.45</span>
+                <span id="btcPriceChange" class="text-xs font-medium text-green-400">+2.45%</span>
+                <span id="btcPriceTime" class="text-xs text-gray-400 hidden sm:inline">24h</span>
+            </div>
+        </div>
+        <div class="hidden md:flex items-center space-x-4 text-xs">
+            <div class="flex items-center space-x-2">
+                <span class="text-gray-400">Vol</span>
+                <span id="btcVolume" class="font-medium text-white">$32.4B</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="text-gray-400">MCap</span>
+                <span id="btcMarketCap" class="font-medium text-white">$945.8B</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex min-h-screen bg-gray-100 dark:bg-gray-900 pt-10">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white dark:bg-gray-800 shadow-md sidebar-nav flex flex-col">
+            <div class="p-4">
+                <h1 class="text-xl font-bold text-gray-800 dark:text-white">HashShare</h1>
+            </div>
+            <nav class="mt-4 flex-1">
+                <span class="nav-link flex items-center px-4 py-3 text-blue-600 bg-blue-50 dark:bg-blue-900/50 dark:text-blue-500">
+                    <svg class="w-5 h-5 mr-3 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z"></path>
+                    </svg>
+                    Dashboard
+                </span>
+                <a href="miner-details.html" class="nav-link flex items-center px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                    </svg>
+                    Miners
+                </a>
+                <a href="hosting.html" class="nav-link flex items-center px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                    Hosting
+                </a>
+                <a href="leaderboards.html" class="nav-link flex items-center px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                    Leaderboards
+                </a>
+                <a href="wallet.html" class="nav-link flex items-center px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                    </svg>
+                    Wallet
+                </a>
+            </nav>
+            <!-- Dark Mode Toggle -->
+            <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+                <button id="darkModeToggle" class="w-full flex items-center px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3 dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg class="w-5 h-5 mr-3 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 00-1-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
+                    </svg>
+                    <span class="dark:hidden">Dark Mode</span>
+                    <span class="hidden dark:block">Light Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <main class="p-6">
+                <!-- Mining Overview Header -->
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Mining Overview</h1>
+                    <div class="flex items-center space-x-2">
+                        <div class="relative flex items-center">
+                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-ping absolute"></div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">Real-time mining statistics and performance metrics</p>
+                    </div>
+                </div>
+
+                <!-- Mining Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 relative overflow-hidden">
+                        <!-- Background decoration -->
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-green-500/10 dark:bg-green-500/20 rounded-full blur-2xl"></div>
+                        
+                        <!-- Header -->
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Rewards</h3>
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="flex items-baseline space-x-2">
+                            <div class="w-6 h-6 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center">
+                                <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png" alt="BTC" class="w-4 h-4">
+                            </div>
+                            <span id="totalRewards" class="text-2xl font-bold text-gray-900 dark:text-white">0.00945</span>
+                            <span class="text-sm font-medium text-gray-500 dark:text-gray-400">BTC</span>
+                            <span class="text-xs text-green-500 ml-2">≈ $<span id="rewardsUsd">452.16</span></span>
+                        </div>
+
+                        <!-- Progress bar -->
+                        <div class="mt-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div id="countdown" class="text-xs bg-gray-100/80 dark:bg-gray-700/80 backdrop-blur-sm rounded-full px-2.5 py-1 font-medium">
+                                    <span id="minutes" class="text-gray-700 dark:text-gray-300">12</span>
+                                    <span class="text-gray-400 dark:text-gray-500">m</span>
+                                    <span id="seconds" class="text-gray-700 dark:text-gray-300">34</span>
+                                    <span class="text-gray-400 dark:text-gray-500">s</span>
+                                </div>
+                                <button id="rewardsNowBtn" disabled class="text-xs px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 font-medium transition-colors duration-200 cursor-not-allowed">
+                                    Rewards Now
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <div class="w-full h-3 bg-gray-100 dark:bg-gray-700/50 rounded-full overflow-hidden">
+                                    <div id="progressBar" class="h-full" style="width: 30%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 relative overflow-hidden">
+                        <!-- Background decoration -->
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-2xl"></div>
+                        
+                        <!-- Header -->
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Computing Power</h3>
+                            <div class="flex items-center space-x-1.5">
+                                <div class="text-xs bg-blue-100/80 dark:bg-blue-900/80 backdrop-blur-sm rounded-full px-2.5 py-1 font-medium text-blue-600 dark:text-blue-300">
+                                    Active
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Power Display -->
+                        <div class="flex items-baseline space-x-2">
+                            <div class="w-6 h-6 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-yellow-600 dark:text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span id="mainHashrate" class="text-2xl font-bold text-gray-900 dark:text-white">32.4</span>
+                                <span class="text-lg text-gray-500 dark:text-gray-400">TH/s</span>
+                            </div>
+                            <span id="powerTrend" class="text-xs text-green-500 ml-2">+2.3%</span>
+                        </div>
+
+                        <!-- Power Fluctuation -->
+                        <div class="mt-3">
+                            <div class="flex space-x-1 h-8 items-end">
+                                <div id="powerGraph" class="flex-1 flex items-end space-x-px">
+                                    <!-- Power bars will be added dynamically via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-6">
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Miners</h3>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-6 h-6 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-purple-600 dark:text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-2xl font-semibold text-gray-900 dark:text-white">1 Miner</p>
+                        </div>
+                        <p class="text-sm text-purple-600 dark:text-purple-400 mt-2">Create miner</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 relative overflow-hidden">
+                        <!-- Background decoration -->
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-2xl"></div>
+                        
+                        <!-- Header -->
+                        <div class="flex items-center mb-3">
+                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Efficiency</h3>
+                        </div>
+
+                        <!-- Main Value -->
+                        <div class="flex items-baseline space-x-2">
+                            <div class="w-6 h-6 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 012-2h2a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 012 2h2a2 2 0 012 2v-2h2a2 2 0 012 2v2h3a2 2 0 012 2v-2h1a2 2 0 012-2V8a2 2 0 012-2h1a2 2 0 012 2h3z"></path>
+                                </svg>
+                            </div>
+                            <span id="efficiencyTotal" class="text-2xl font-bold text-gray-900 dark:text-white">89.2%</span>
+                        </div>
+
+                        <!-- Efficiency Bar -->
+                        <div class="mt-3">
+                            <div class="relative h-1 bg-gray-100 dark:bg-gray-700/50 rounded-full overflow-hidden">
+                                <div id="miningBar" class="absolute left-0 top-0 h-full bg-gradient-to-r from-green-500 to-green-400" style="width: 85%"></div>
+                                <div id="maintenanceBar" class="absolute right-0 top-0 h-full bg-gradient-to-l from-red-500 to-red-400" style="width: 15%"></div>
+                            </div>
+                            <div class="flex justify-between mt-2 text-xs">
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full bg-green-500 mr-1"></div>
+                                    <span class="text-gray-600 dark:text-gray-400">Mining</span>
+                                    <span id="miningPercent" class="ml-1 font-medium text-gray-900 dark:text-white">85%</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full bg-red-500 mr-1"></div>
+                                    <span class="text-gray-600 dark:text-gray-400">Maintenance</span>
+                                    <span id="maintenancePercent" class="ml-1 font-medium text-gray-900 dark:text-white">15%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mining Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Rewards Chart -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Rewards Distribution</h2>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Solo mining</p>
+                            </div>
+                            <div class="flex items-center space-x-2 text-sm text-gray-500">
+                                <span>Current Period</span>
+                            </div>
+                        </div>
+                        <div class="h-64 flex items-center">
+                            <canvas id="rewardsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Computing Power Chart -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Hash Rate History</h2>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Current: 127.5 TH/s</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-1 text-sm rounded-md bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-300">24H</button>
+                                <button class="px-3 py-1 text-sm rounded-md text-gray-600 dark:text-gray-300">7D</button>
+                                <button class="px-3 py-1 text-sm rounded-md text-gray-600 dark:text-gray-300">30D</button>
+                            </div>
+                        </div>
+                        <div class="h-48">
+                            <canvas id="hashRateChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rewards Table -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 mt-8 shadow-lg">
+                    <div class="flex items-center justify-between mb-8 border-b border-gray-200 dark:border-gray-700 pb-4">
+                        <div class="flex items-center space-x-4">
+                            <h2 class="text-xl font-bold text-gray-900 dark:text-white">Rewards for the period</h2>
+                            <span class="text-sm bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300 px-3 py-1 rounded-full font-medium">0.00945 BTC</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">1/22/2025 - 1/28/2025</span>
+                            <span class="text-sm bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full">Solo mining</span>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead>
+                                <tr class="text-left text-sm font-medium text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                    <th class="px-4 py-3 rounded-l-lg">Date</th>
+                                    <th class="px-4 py-3">Computing power</th>
+                                    <th class="px-4 py-3">Reward</th>
+                                    <th class="px-4 py-3">PPS</th>
+                                    <th class="px-4 py-3">Electricity</th>
+                                    <th class="px-4 py-3">Service</th>
+                                    <th class="px-4 py-3">Address</th>
+                                    <th class="px-4 py-3 rounded-r-lg text-right">Total amount</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm divide-y divide-gray-200 dark:divide-gray-700">
+                                <tr class="text-gray-700 dark:text-gray-300">
+                                    <td class="px-4 py-4">1/28/2025</td>
+                                    <td class="px-4 py-4">127.5 TH/s</td>
+                                    <td class="px-4 py-4 text-green-600 dark:text-green-400">0.00123 BTC</td>
+                                    <td class="px-4 py-4">0.00012 BTC/TH</td>
+                                    <td class="px-4 py-4 text-red-600 dark:text-red-400">-0.00015 BTC</td>
+                                    <td class="px-4 py-4 text-red-600 dark:text-red-400">-0.00002 BTC</td>
+                                    <td class="px-4 py-4 text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">bc1q...8x9j</td>
+                                    <td class="px-4 py-4 text-right font-medium">0.00106 BTC</td>
+                                </tr>
+                                <tr class="text-gray-700 dark:text-gray-300">
+                                    <td class="px-4 py-4">1/27/2025</td>
+                                    <td class="px-4 py-4">125.8 TH/s</td>
+                                    <td class="px-4 py-4 text-green-600 dark:text-green-400">0.00132 BTC</td>
+                                    <td class="px-4 py-4">0.00013 BTC/TH</td>
+                                    <td class="px-4 py-4 text-red-600 dark:text-red-400">-0.00015 BTC</td>
+                                    <td class="px-4 py-4 text-red-600 dark:text-red-400">-0.00002 BTC</td>
+                                    <td class="px-4 py-4 text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">bc1q...8x9j</td>
+                                    <td class="px-4 py-4 text-right font-medium">0.00115 BTC</td>
+                                </tr>
+                                <tr class="text-gray-700 dark:text-gray-300">
+                                    <td class="px-4 py-4">1/26/2025</td>
+                                    <td class="px-4 py-4">130.2 TH/s</td>
+                                    <td class="px-4 py-4 text-green-600 dark:text-green-400">0.00167 BTC</td>
+                                    <td class="px-4 py-4">0.00014 BTC/TH</td>
+                                    <td class="px-4 py-4 text-red-600 dark:text-red-400">-0.00015 BTC</td>
+                                    <td class="px-4 py-4 text-red-600 dark:text-red-400">-0.00002 BTC</td>
+                                    <td class="px-4 py-4 text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">bc1q...8x9j</td>
+                                    <td class="px-4 py-4 text-right font-medium">0.00150 BTC</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/mining-charts.js"></script>
+    <script src="js/mining-rewards.js"></script>
+    <script src="js/mining-power.js"></script>
+    <script src="js/mining-efficiency.js"></script>
+    <script src="js/mining-distribution.js"></script>
+    <script>
+        // Dark mode toggle functionality
+        const themeToggle = document.getElementById('darkModeToggle');
+        
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+    </script>
+    <style>
+        .energy-pulse {
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.15) 45%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0.15) 55%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: energyPulse 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes energyPulse {
+            0% {
+                transform: translateX(-150%);
+            }
+            100% {
+                transform: translateX(150%);
+            }
+        }
+
+        #progressBar {
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #progressBar {
+            background: linear-gradient(90deg, #FF8C00, #FFA500);
+            position: relative;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: energyGlow 2s ease-in-out infinite;
+        }
+
+        #progressBar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(
+                circle at center,
+                rgba(255, 255, 255, 0.3),
+                rgba(255, 255, 255, 0) 70%
+            );
+            animation: energyPulse 1.5s ease-in-out infinite;
+        }
+
+        #progressBar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 140, 0, 0),
+                rgba(255, 165, 0, 0.5),
+                rgba(255, 140, 0, 0)
+            );
+            animation: energyFlow 3s ease-in-out infinite;
+        }
+
+        @keyframes energyPulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes energyGlow {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(255, 140, 0, 0.8);
+            }
+        }
+
+        @keyframes energyFlow {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,507 @@
+.hero-image-wrapper {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: calc(100vh - 80px); /* Hauteur totale moins la navbar */
+	padding-top: 20px;
+	padding-bottom: 40px;
+}
+
+.calculator-card {
+	/* background-color: #FF9604; */
+	background-image: url('../images/ContainerRightBg3.png');
+	background-size: cover;
+	background-position: center;
+	background-repeat: repeat;
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border-radius: 4px;
+	padding: 28px;
+	width: 100%;
+	/* max-width: 380px; */
+	border: 1px solid #ffffff5c;
+	/* margin: 20px auto; */
+	box-shadow: 0px 0px 39.7px 0px #0000002b;
+}
+
+.calculator-title {
+	font-weight: 600;
+	font-size: 20px;
+	line-height: 24px;
+	letter-spacing: 0%;
+	text-align: center;
+	vertical-align: middle;
+	color: white;
+	padding-bottom: 20px;
+}
+
+.calculator-content {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.period-selector {
+	display: flex;
+	/* gap: 4px; */
+	/* justify-content: space-between; */
+	padding: 4px;
+	background: #ffffff33;
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	border-radius: 4px;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.period-btn {
+	padding: 10px 12px;
+	/* border-radius: 8px; */
+	border: none;
+	background: transparent;
+	color: white;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	width: 100%;
+	font-weight: 600;
+	font-size: 18px;
+	line-height: 100%;
+	letter-spacing: 0%;
+	text-align: center;
+}
+
+.period-btn.active {
+	background: white;
+	color: #ff9604;
+	/* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); */
+}
+
+.period-btn:hover:not(.active) {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.hashrate-input,
+.bitcoin-price {
+	padding: 5px 0;
+}
+
+.hashrate-input label,
+.bitcoin-price label {
+	display: block;
+	color: white;
+	font-size: 16px;
+	margin-bottom: 5px;
+	font-weight: 500;
+}
+
+.slider-container {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	border-radius: 4px;
+	background: #ffffff33;
+	border: 1px solid #ffffff33;
+	padding: 5px;
+}
+
+#hashrateInput,
+#btcPriceInput {
+	width: 100px;
+	padding: 10px;
+	border-radius: 12px;
+	background: transparent;
+	border: none;
+	color: white;
+	font-size: 17px;
+	text-align: center;
+	/* backdrop-filter: blur(8px); */
+	/* -webkit-backdrop-filter: blur(8px); */
+	/* box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1); */
+}
+
+#hashrateInput:focus,
+#btcPriceInput:focus {
+	outline: none;
+	border: none;
+	/* border-color: rgba(255, 255, 255, 0.3); */
+	/* background: rgba(255, 255, 255, 0.15); */
+}
+
+#hashrateSlider,
+#btcPriceSlider {
+	flex: 1;
+	height: 4px;
+	-webkit-appearance: none;
+	background: rgba(0, 0, 0, 0.1);
+	border-radius: 2px;
+	outline: none;
+}
+
+#hashrateSlider::-webkit-slider-thumb,
+#btcPriceSlider::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: white;
+	cursor: pointer;
+	border: 2px solid #fff;
+	box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+#hashrateSlider::-moz-range-thumb,
+#btcPriceSlider::-moz-range-thumb {
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: white;
+	cursor: pointer;
+	border: 2px solid #fff;
+	box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.price-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.price-display {
+	color: #000;
+	font-size: 28px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.estimated-rewards {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	/* gap: 2px; */
+}
+
+.roi-header {
+	display: flex;
+	align-items: center;
+	/* gap: 6px; */
+	margin-bottom: 0;
+}
+.roi-outer {
+	display: flex;
+	align-items: start;
+	gap: 10px;
+}
+
+.roi-label {
+	display: inline-block;
+	color: white;
+	font-weight: 600;
+	font-size: 20px;
+	line-height: 24px;
+	letter-spacing: 0%;
+	text-align: center;
+}
+.amount-roi {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.roi-percentage {
+	font-weight: 600;
+	font-size: 18px;
+	line-height: 22px;
+	letter-spacing: 0%;
+	text-align: center;
+	vertical-align: middle;
+	color: white;
+	display: inline-flex;
+	position: relative;
+	padding: 5px;
+	background: #fea738;
+	border-radius: 10px;
+	/* border: 1px solid rgba(251, 201, 157, 0.2); */
+}
+
+.rewards-amount {
+}
+
+.btc-amount {
+	color: white;
+	font-weight: 600;
+	font-size: 18px;
+	line-height: 22px;
+	letter-spacing: 0%;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.usd-amount {
+	color: white;
+	font-weight: 500;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: 0%;
+	vertical-align: middle;
+}
+
+/* Hover effects */
+.period-btn:hover:not(.active) {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+#hashrateInput:focus {
+	outline: none;
+	border-color: #000;
+	box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Button style override for Start Mining Now */
+.calculator-card .btn-primary.w-button {
+	background: white;
+	font-weight: 600;
+	color: #ff9604;
+	display: inline-flex;
+	font-size: 18px;
+	text-align: center;
+	border-radius: 4px;
+	transition: all 0.2s ease;
+	padding: 10px 10px;
+	/* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); */
+}
+
+.calculator-card .btn-primary.w-button:hover {
+	/* background: rgba(45, 43, 48, 0.95); */
+	transform: translateY(-1px);
+	/* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); */
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+	.hero-image-wrapper {
+		padding: 20px 0;
+		min-height: auto;
+	}
+
+	.calculator-card {
+		margin: 10px auto;
+	}
+
+	.calculator-card {
+		padding: 16px;
+	}
+
+	.calculator-title {
+		font-size: 22px;
+	}
+
+	.period-btn {
+		font-size: 16px;
+		padding: 8px 16px;
+	}
+
+	.hashrate-input label,
+	.bitcoin-price label,
+	#hashrateInput,
+	#btcPriceInput {
+		font-size: 16px;
+	}
+
+	.btc-amount,
+	.roi-label,
+	.roi-percentage {
+		font-size: 14px;
+	}
+
+	.usd-amount {
+		font-size: 14px;
+	}
+
+	.calculator-card .btn-primary.w-button {
+		font-size: 16px;
+		padding: 5px 5px;
+	}
+}
+
+/* Feature cards styling */
+.card.values {
+	background: rgba(255, 255, 255, 0.1);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-radius: 24px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05),
+		inset 0 0 32px rgba(255, 255, 255, 0.05);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	overflow: hidden;
+	position: relative;
+}
+
+.card.values h3 {
+	font-size: 28px;
+	margin: 20px 0;
+	font-weight: 600;
+	letter-spacing: -0.3px;
+	padding: 8px 16px;
+	border-radius: 12px;
+	display: inline-block;
+}
+
+/* Safe Card - Orange theme */
+.grid-2-columns .grid-1-column:first-child .card.values:first-child {
+	background: linear-gradient(
+		135deg,
+		rgba(251, 201, 157, 0.2),
+		rgba(251, 201, 157, 0.05)
+	);
+}
+
+.grid-2-columns .grid-1-column:first-child .card.values:first-child h3 {
+	background: rgba(251, 201, 157, 0.15);
+	color: #fbc99d;
+}
+
+/* Profitable Card - Blue theme */
+.grid-2-columns .grid-1-column:first-child .card.values:last-child {
+	background: linear-gradient(
+		135deg,
+		rgba(157, 201, 251, 0.2),
+		rgba(157, 201, 251, 0.05)
+	);
+}
+
+.grid-2-columns .grid-1-column:first-child .card.values:last-child h3 {
+	background: rgba(157, 201, 251, 0.15);
+	color: #9dc9fb;
+}
+
+/* Hover effects for Safe and Profitable */
+.grid-2-columns .grid-1-column:first-child .card.values:first-child:hover {
+	background: linear-gradient(
+		135deg,
+		rgba(251, 201, 157, 0.25),
+		rgba(251, 201, 157, 0.1)
+	);
+}
+
+.grid-2-columns .grid-1-column:first-child .card.values:last-child:hover {
+	background: linear-gradient(
+		135deg,
+		rgba(157, 201, 251, 0.25),
+		rgba(157, 201, 251, 0.1)
+	);
+}
+
+/* Styles for numbers */
+.grid-2-columns
+	.grid-1-column:first-child
+	.card.values:first-child
+	.display-3
+	span {
+	color: #fbc99d;
+}
+
+.grid-2-columns
+	.grid-1-column:first-child
+	.card.values:last-child
+	.display-3
+	span {
+	color: #9dc9fb;
+}
+
+.card.values .display-3 {
+	font-size: 48px;
+	font-weight: 700;
+	margin-bottom: 0;
+	background: linear-gradient(135deg, #000, #333);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.card.values p {
+	color: rgba(0, 0, 0, 0.7);
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+.card.values:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08),
+		inset 0 0 32px rgba(255, 255, 255, 0.08);
+}
+
+@media screen and (max-width: 767px) {
+	.card.values {
+		padding: 24px;
+	}
+
+	.card.values .display-3 {
+		font-size: 42px;
+	}
+
+	.card.values h3 {
+		font-size: 24px;
+		margin: 16px 0;
+		padding: 6px 12px;
+	}
+}
+
+/* Easy to Start Card - Green theme */
+.grid-2-columns .values-card-second-column .card.values:first-child {
+	background: linear-gradient(
+		135deg,
+		rgba(157, 251, 201, 0.2),
+		rgba(157, 251, 201, 0.05)
+	);
+}
+
+.grid-2-columns .values-card-second-column .card.values:first-child h3 {
+	background: rgba(157, 251, 201, 0.15);
+	color: #9dfbc9;
+}
+
+/* Transparent Card - Pink theme */
+.grid-2-columns .values-card-second-column .card.values:last-child {
+	background: linear-gradient(
+		135deg,
+		rgba(251, 157, 201, 0.2),
+		rgba(251, 157, 201, 0.05)
+	);
+}
+
+.grid-2-columns .values-card-second-column .card.values:last-child h3 {
+	background: rgba(251, 157, 201, 0.15);
+	color: #fb9dc9;
+}
+
+/* Hover effects for Easy to Start and Transparent */
+.grid-2-columns .values-card-second-column .card.values:first-child:hover {
+	background: linear-gradient(
+		135deg,
+		rgba(157, 251, 201, 0.25),
+		rgba(157, 251, 201, 0.1)
+	);
+}
+
+.grid-2-columns .values-card-second-column .card.values:last-child:hover {
+	background: linear-gradient(
+		135deg,
+		rgba(251, 157, 201, 0.25),
+		rgba(251, 157, 201, 0.1)
+	);
+}
+
+/* Styles for numbers */
+.grid-2-columns
+	.values-card-second-column
+	.card.values:first-child
+	.display-3
+	span {
+	color: #9dfbc9;
+}
+
+.grid-2-columns
+	.values-card-second-column
+	.card.values:last-child
+	.display-3
+	span {
+	color: #fb9dc9;
+}

@@ -1,0 +1,60 @@
+/* Card Styles */
+.miner-card {
+    transition: transform 0.2s;
+}
+
+.miner-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Trophy Styles */
+.trophy-gold {
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+}
+
+.trophy-silver {
+    filter: drop-shadow(0 0 8px rgba(192, 192, 192, 0.5));
+}
+
+.trophy-bronze {
+    filter: drop-shadow(0 0 8px rgba(205, 127, 50, 0.5));
+}
+
+/* Table Styles */
+.leaderboard-table th {
+    font-weight: 500;
+    color: #6B7280;
+}
+
+.leaderboard-table td {
+    padding: 1rem;
+}
+
+/* Level Badge */
+.level-badge {
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Stats */
+.stat-value {
+    font-weight: 600;
+    color: #111827;
+}
+
+.dark .stat-value {
+    color: #F3F4F6;
+}
+
+/* Change Indicators */
+.change-up {
+    color: #10B981;
+}
+
+.change-down {
+    color: #EF4444;
+}

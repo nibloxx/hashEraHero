@@ -1,0 +1,104 @@
+/* Common styles for all pages */
+
+/* Bitcoin Price Banner */
+#btcPriceBanner {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.dark #btcPriceBanner {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#btcPrice {
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    transition: all 0.2s ease;
+}
+
+#btcPrice.updating {
+    color: #10B981;
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+    border-right: 1px solid rgba(229, 231, 235, 0.1);
+}
+
+.nav-link {
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.nav-link.active {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3B82F6;
+}
+
+.nav-link.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #3B82F6;
+}
+
+/* Dark mode toggle */
+.dark-mode-toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: #E5E7EB;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dark .dark-mode-toggle {
+    background: #374151;
+}
+
+.dark-mode-toggle::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.dark .dark-mode-toggle::after {
+    transform: translateX(20px);
+    background: #3B82F6;
+}
+
+/* Layout adjustments */
+.main-container {
+    padding-top: 40px;
+}
+
+/* Transitions */
+.page-transition {
+    transition: all 0.3s ease;
+}
+
+/* Dark mode styles */
+.dark {
+    color-scheme: dark;
+}
+
+.dark body {
+    background: #111827;
+    color: #F3F4F6;
+}
+
+.dark .card {
+    background: #1F2937;
+    border-color: rgba(255, 255, 255, 0.1);
+}
