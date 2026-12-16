@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const btcPriceSlider = document.getElementById('btcPriceSlider');
     const btcPriceInput = document.getElementById('btcPriceInput');
     const btcAmount = document.querySelector('.btc-amount');
-    const usdAmount = document.querySelector('.usd-amount');
+    const useAmount = document.querySelector('.usd-amount');
     const roiPercentage = document.querySelector('.roi-percentage');
 
     // Current state
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentBtcPrice = 42000;
 
     // Constants for calculation
-    const BLOCK_REWARD = 6.25; // Current Bitcoin block reward
+    const BLOCK_REWARD = 3.125; // Current Bitcoin block reward (since block 840,000, 2024-04-20)
     const BLOCKS_PER_DAY = 144; // Average number of blocks mined per day
     const NETWORK_HASHRATE = 500000000; // Network hashrate in TH/s (example value)
     const COST_PER_TH = 50; // Estimated cost per TH/s in USD
@@ -51,11 +51,11 @@ document.addEventListener('DOMContentLoaded', function() {
             periodBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             currentPeriod = parseInt(btn.dataset.period);
-            updateRewards();
+             updateRewards();
         });
     });
 
-    // Hashrate slider
+    // Hashrate sliders
     hashrateSlider.addEventListener('input', (e) => {
         currentHashrate = parseInt(e.target.value);
         hashrateInput.value = currentHashrate;
